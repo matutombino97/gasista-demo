@@ -1,0 +1,133 @@
+export const business = {
+  name: "Calor de Casa",
+  zone: "Mendoza y alrededores",
+  city: "Mendoza",
+  whatsapp: "", // Código de país y número, solo dígitos
+  url: "", // URL pública completa
+  social: {}, // Nombre de la red y URL
+  professional: "",
+  registration: "",
+  hours: "",
+  // Para ocultar un servicio y sus trabajos, cambiá true por false.
+  services: [
+    [
+      true,
+      "Instalaciones de gas",
+      "cocina",
+      "Contanos si estás construyendo, ampliando o reformando y qué ambientes querés conectar.",
+    ],
+    [
+      true,
+      "Revisión de instalaciones",
+      "anafe",
+      "Pedí una evaluación del estado de la instalación de tu casa o local.",
+    ],
+    [
+      true,
+      "Reparación y diagnóstico",
+      "horno",
+      "Si algo dejó de funcionar como antes, coordinemos una revisión para identificar la causa.",
+    ],
+    [
+      true,
+      "Calefones y termotanques",
+      "calefon",
+      "Consultá por la instalación, el reemplazo o la revisión de tu equipo de agua caliente.",
+    ],
+    [
+      true,
+      "Calefactores",
+      "estufa",
+      "Coordiná una revisión antes del invierno o preguntá por la instalación de un equipo.",
+    ],
+    [
+      true,
+      "Consultas para comercios",
+      "cafe",
+      "Contanos el rubro de tu local y qué artefactos necesitás instalar o revisar.",
+    ],
+  ],
+  // Nombre, foto, descripción, servicio, categoría (1 artefactos, 2 instalaciones, 3 comercios), ícono.
+  jobs: [
+    [
+      "Calefón",
+      "calefon",
+      "Para revisar el suministro de agua caliente o cambiar el equipo.",
+      3,
+      1,
+      "calefon",
+    ],
+    [
+      "Termotanque",
+      "tanque",
+      "Consultá por un reemplazo o por cambios en la cantidad de agua caliente disponible.",
+      3,
+      1,
+      "tanque",
+    ],
+    [
+      "Calefactor",
+      "estufa",
+      "Para preparar la calefacción antes de los primeros días de frío.",
+      4,
+      1,
+      "estufa",
+    ],
+    [
+      "Cocina",
+      "cocina",
+      "Coordiná la instalación de una cocina nueva o el reemplazo de la anterior.",
+      0,
+      1,
+      "cocina",
+    ],
+    [
+      "Horno",
+      "horno",
+      "Si la cocción cambió o el horno dejó de funcionar, pedí una evaluación.",
+      2,
+      1,
+      "horno",
+    ],
+    [
+      "Anafe",
+      "anafe",
+      "Consultá por la conexión de un anafe en tu mesada.",
+      0,
+      1,
+      "anafe",
+    ],
+    [
+      "Instalación nueva",
+      "casa",
+      "Planificá el servicio de gas para tu obra o ampliación.",
+      0,
+      2,
+      "casa",
+    ],
+    [
+      "Revisión de instalación",
+      "tech",
+      "Consultá por el estado de la instalación antes de mudarte.",
+      1,
+      2,
+      "revision",
+    ],
+    [
+      "Reparación o diagnóstico",
+      "burn",
+      "Contanos qué cambió en el funcionamiento de tu equipo.",
+      2,
+      2,
+      "reparacion",
+    ],
+    [
+      "Trabajo para comercio",
+      "cafe",
+      "Coordiná una evaluación para la apertura o reforma de tu local.",
+      5,
+      3,
+      "cafe",
+    ],
+  ],
+};

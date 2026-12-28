@@ -1,0 +1,356 @@
+.catalog {
+  padding-block: clamp(56px, 6vw, 124px);
+}
+.cat-heading,
+.cat-arrows,
+.cat-filters,
+.cat-status,
+.cat-zoom > div {
+  display: flex;
+  align-items: center;
+}
+.cat-heading,
+.cat-zoom > div {
+  justify-content: space-between;
+  gap: 16px;
+}
+.cat-heading {
+  margin: 1.4vw 0 2vw;
+}
+.cat-heading h2 {
+  font-size: clamp(42px, 5vw, 105px);
+}
+.cat-arrows {
+  gap: 10px;
+}
+.cat-arrows button,
+.cat-photo button,
+.cat-zoom .close {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #151b273b;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.cat-arrows button:hover,
+.cat-photo button:hover {
+  color: white;
+  background: #145ce6;
+  border-color: transparent;
+}
+.cat-filters {
+  gap: clamp(16px, 3vw, 64px);
+  border-bottom: 1px solid #14191e33;
+  margin-bottom: 24px;
+}
+.cat-filters button {
+  position: relative;
+  padding: 14px 0 17px;
+  color: #535a65;
+  font-size: clamp(15px, 1.22vw, 24px);
+  font-weight: 520;
+}
+.cat-filters sup {
+  font: 11px monospace;
+  margin-left: 5px;
+}
+.cat-filters button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: #1761f0;
+  transform: scaleX(0);
+  transition: transform 0.28s;
+}
+.cat-filters button:is([aria-pressed="true"], :hover) {
+  color: #1059d7;
+}
+.cat-filters [aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.cat-stage {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  background: #090f1a;
+  color: white;
+  border-radius: 18px;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.cat-photo,
+.cat-info {
+  position: relative;
+  overflow: hidden;
+}
+.cat-photo {
+  cursor: grab;
+}
+.cat-photo:active {
+  cursor: grabbing;
+}
+.cat-photo img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: catSlide 0.52s cubic-bezier(0.22, 0.68, 0.18, 1);
+  transition: scale 0.75s;
+}
+@keyframes catSlide {
+  from {
+    opacity: 0.45;
+    transform: translateX(-4%) scale(1.09);
+  }
+}
+.cat-photo:hover img {
+  scale: 1.035;
+}
+.cat-photo button,
+.cat-zoom .close {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: #10141cd9;
+  border-color: #ffffff60;
+  color: white;
+}
+.cat-info {
+  padding: clamp(32px, 3.45vw, 86px);
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: clamp(375px, 32vw, 670px);
+  background: radial-gradient(ellipse at top right, #153667, transparent 67%);
+}
+.cat-info:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#aed5ff50 0.85px, transparent 1px) 0 0/15px 15px;
+  mask-image: linear-gradient(225deg, #000, transparent 51%);
+  pointer-events: none;
+}
+.cat-status {
+  width: 100%;
+  gap: 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  color: #93caff;
+}
+.cat-status svg {
+  width: 42px;
+  height: 42px;
+}
+.cat-status path {
+  stroke-dasharray: 450;
+  animation: draw 0.9s ease-out;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 450;
+  }
+}
+.cat-status b {
+  margin-left: auto;
+  font: 15px monospace;
+  color: white;
+  letter-spacing: 0;
+}
+.cat-status i {
+  font-style: normal;
+  color: #b4c4db;
+}
+.cat-text {
+  animation: rise 0.42s;
+}
+.cat-text h3 {
+  font-weight: 510;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  font-size: clamp(38px, 4vw, 84px);
+  margin: 0;
+  text-wrap: balance;
+}
+.cat-text p {
+  font-size: clamp(16px, 1.3vw, 25px);
+  margin: 16px 0 0;
+  color: #d1d9e5;
+  max-width: 36ch;
+}
+.cat-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #3295ff;
+  transition: width 0.45s;
+}
+.cat-rail {
+  display: flex;
+  position: relative;
+  gap: 1vw;
+  padding: 18px 2px 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a9b9ce transparent;
+}
+.cat-rail button {
+  flex: 0 0 calc((100% - 9vw) / 10);
+  min-width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(12px, 0.95vw, 18px);
+  font-weight: 520;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.cat-rail img {
+  width: 100%;
+  height: clamp(60px, 5.25vw, 116px);
+  object-fit: cover;
+  border-radius: 10px;
+  padding: 3px;
+  border: 2px solid transparent;
+  opacity: 0.66;
+  transition: 0.25s;
+}
+.cat-rail button:hover img,
+.cat-rail [aria-pressed="true"] img {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+.cat-rail [aria-pressed="true"] img {
+  border-color: #1264ef;
+}
+.cat-rail [aria-pressed="true"] {
+  color: #114fcb;
+}
+.catalog .note {
+  margin-top: 15px;
+  color: #555e6b;
+  font-size: 13px;
+}
+.cat-zoom {
+  width: min(90vw, 78vh);
+  padding: 0;
+  color: white;
+  background: #0d121b;
+}
+.cat-zoom::backdrop {
+  background: #02050ced;
+}
+.cat-zoom > img {
+  width: 100%;
+  height: min(90vw, 72vh);
+  object-fit: contain;
+  display: block;
+}
+.cat-zoom > div {
+  padding: 14px 18px;
+}
+.cat-zoom .cat-arrows button {
+  border-color: #fff6;
+}
+@media (max-width: 940px) {
+  .cat-heading {
+    margin: 18px 0;
+  }
+  .cat-stage {
+    grid-template-columns: 46% 54%;
+  }
+  .cat-info {
+    padding: 26px;
+  }
+  .cat-rail {
+    gap: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .cat-rail button {
+    scroll-snap-align: center;
+  }
+}
+@media (max-width: 700px) {
+  .catalog {
+    padding-inline: 5vw;
+  }
+  .cat-heading h2 {
+    font-size: clamp(32px, 8.6vw, 48px);
+    max-width: 8ch;
+  }
+  .cat-arrows {
+    gap: 6px;
+  }
+  .cat-arrows button,
+  .cat-photo button {
+    width: 44px;
+    height: 44px;
+  }
+  .cat-filters {
+    justify-content: space-between;
+    gap: 0;
+    margin-bottom: 16px;
+  }
+  .cat-filters button {
+    font-size: clamp(12px, 3.45vw, 16px);
+    padding: 10px 0 14px;
+    letter-spacing: -0.03em;
+  }
+  .cat-filters sup {
+    font-size: 9px;
+    margin-left: 2px;
+  }
+  .cat-stage {
+    display: block;
+  }
+  .cat-photo {
+    height: clamp(190px, 54vw, 290px);
+  }
+  .cat-photo button {
+    right: 12px;
+    top: 12px;
+  }
+  .cat-info {
+    min-height: 270px;
+    gap: 16px;
+    padding: 20px;
+  }
+  .cat-status {
+    font-size: 11px;
+    gap: 8px;
+  }
+  .cat-status svg {
+    width: 30px;
+    height: 30px;
+  }
+  .cat-status b {
+    font-size: 13px;
+  }
+  .cat-text h3 {
+    font-size: 32px;
+  }
+  .cat-text p {
+    font-size: 15px;
+    margin-top: 9px;
+  }
+  .cat-info .cta {
+    width: 100%;
+    padding: 13px 8px;
+    font-size: 14px;
+  }
+  .cat-rail button {
+    flex-basis: 24%;
+    min-width: 77px;
+  }
+  .cat-rail {
+    gap: 5px;
+  }
+}
